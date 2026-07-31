@@ -1,0 +1,95 @@
+import json
+books = [ ]
+
+def show_menu( ):
+	print("=" * 30)
+	print("مدریت کتابخانه")
+	print("=" * 30)
+	print("1• اضافه کردن کتاب")
+	print("2• نمایش همه کتاب ها")
+	print("3• جست و جوی کتاب ها")
+	print("4• حذف کتاب")
+	print("5• خروج")
+	print("=" * 30)
+	
+	
+def add_book( ):
+	title = input("اسم کتاب:")
+	author = input("اسم نویسنده")
+	books.append( {"title":title , "author": author } )
+	print(f"کتاب {title} اضافه شد")
+
+
+def show_books():
+    if not books:
+        print("هیچ کتابی نیست")
+        return
+    print("\n لیست کتاب ها:")
+    for i, book in enumerate(books, 1):
+        print(f"{i}. {book['title']} - {book['author']}")
+
+
+def search_book():
+    q = input("اسم کتاب رو پیدا کن: ")
+    found = []
+    for book in books:
+        if q in book['title']:
+            found.append(book)
+    if found:
+        print(f"\n✅ {len(found)} کتاب پیدا شد:")
+        for book in found:
+            print(f"{book['title']} - {book['author']}")
+    else:
+        print("❌ کتابی پیدا نشد")
+			
+			
+def delete_book():
+    q = input("اسم کتاب را برای حذف انتخاب کن: ")
+    for book in books:
+        if book['title'] == q:
+            books.remove(book)
+            print(f"✅ کتاب {q} با موفقیت حذف شد")
+            return
+    print(f"❌ کتابی با اسم {q} پیدا نشد")
+		
+
+def save_books( ):
+	with open("books.json" , "w") as f:
+		json.dump(books , f)
+		print("کتاب ها ذخیره شدن")
+		
+		
+def load_books():
+    global books
+    try:
+        with open("books.json", "r") as f:
+            books = json.load(f)
+        print("📂 کتاب ها بارگذاری شدن")
+    except FileNotFoundError:
+        books = []
+        print("📂 فایل کتاب ها پیدا نشد لیست خالی شروع شد")
+		
+
+
+load_books( )
+
+while True:
+		show_menu( )
+		choice = input("انتخاب شما: (1ـ5)")
+		
+		
+		if choice == "1":
+			add_book( )
+		elif choice == "2":
+			show_books( )
+		elif choice == "3":
+			search_book( )
+		elif choice == "4":
+			delete_book( )
+		elif choice == "5":
+			save_books( )
+			print("خداحافظ")
+			break
+			
+		else:
+			print("انتخاب نامعتبر")
